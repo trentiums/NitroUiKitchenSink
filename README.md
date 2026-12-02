@@ -54,8 +54,8 @@ bun install
 
 `bun install` runs `nitro-ui prepare`, which generates the build metadata in `.nitro/`.
 
-> [!WARNING]
-> Secure the dev server before you start it. See [Dev server security](#dev-server-security).
+> [!NOTE]
+> The install also patches the dev server to listen only on your machine. See [Dev server security](#dev-server-security).
 
 ### Run on the iOS simulator
 
@@ -110,6 +110,7 @@ In debug builds, press `m` in the terminal (or `⌘M` in the iOS simulator) to r
 ├── android/              # Native Android project
 ├── ios/                  # Native iOS project
 ├── docs/                 # Demo GIFs
+├── patches/              # Dependency patches applied by bun install
 └── src/
     ├── App.tsx           # Tabs and stack navigators
     ├── theme.ts          # Light and dark palettes, type scale, spacing
@@ -125,21 +126,11 @@ In debug builds, press `m` in the terminal (or `⌘M` in the iOS simulator) to r
 
 ## Dev server security
 
-`nitro-ui-bundler` 0.2.1 starts its server without a hostname, so it listens on every network interface. That exposes your bundles and its `POST /open-in-editor` endpoint to your network. **This repository does not include a fix.** To restrict it to your machine:
+Stock `nitro-ui-bundler` 0.2.1 listens on every network interface, which exposes your bundles and its `POST /open-in-editor` endpoint to your network. This repository ships a patch ([`patches/`](patches)) that binds the dev server to `127.0.0.1`. `bun install` applies it automatically.
 
-```sh
-bun patch nitro-ui-bundler
-```
-
-1. In `node_modules/nitro-ui-bundler/src/dev.ts`, add `hostname: '127.0.0.1'` to the `serve()` call.
-2. In `node_modules/nitro-ui-bundler/src/config.ts`, change the default URL to `http://127.0.0.1:8081`.
-3. Save the patch so it survives reinstalls:
-
-```sh
-bun patch --commit node_modules/nitro-ui-bundler
-```
-
-Rebuild the app afterwards. With this change, physical devices can no longer reach the dev server over Wi-Fi.
+- **Simulator:** works as usual.
+- **Physical devices:** can't reach the dev server over Wi-Fi with this patch.
+- **Upgrading the SDK:** the patch is tied to version 0.2.1. Check the binding again after an upgrade.
 
 ## Troubleshooting
 

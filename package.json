@@ -23,5 +23,8 @@
   "devDependencies": {
     "@types/react": "19.3.0",
     "typescript": "7.0.2"
+  },
+  "patchedDependencies": {
+    "nitro-ui-bundler@0.2.1": "patches/nitro-ui-bundler@0.2.1.patch"
   }
 }

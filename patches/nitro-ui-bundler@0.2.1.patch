@@ -1,0 +1,22 @@
+diff --git a/src/config.ts b/src/config.ts
+index 0f821abaa6a68bc6addbbba2005bdd73616ee182..b4ae3bcb9aabd902e3f414135a08c078d7ac0c0f 100644
+--- a/src/config.ts
++++ b/src/config.ts
+@@ -1,4 +1,4 @@
+-const server = new URL(process.env.NITRO_DEV_SERVER_URL ?? 'http://localhost:8081')
++const server = new URL(process.env.NITRO_DEV_SERVER_URL ?? 'http://127.0.0.1:8081')
+ if (server.protocol !== 'http:' || server.port === '') {
+   throw new Error('NITRO_DEV_SERVER_URL must be an HTTP URL with a port.')
+ }
+diff --git a/src/dev.ts b/src/dev.ts
+index 7628312c03e7dc44cde53bda8f23678b2960ab02..7f83b87e6a5323fa71f6f159f077821238b1ae39 100644
+--- a/src/dev.ts
++++ b/src/dev.ts
+@@ -152,6 +152,7 @@ const clientCode = clientBundle.output[0]?.code
+ if (clientCode === undefined) throw new Error('Dev client bundle is empty.')
+ 
+ const server = serve<Client>({
++  hostname: '127.0.0.1',
+   port: devServerPort,
+   async fetch(request, server) {
+     const url = new URL(request.url)
