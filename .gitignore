@@ -1,0 +1,13 @@
+node_modules/
+.nitro/
+.DS_Store
+xcuserdata/
+*.xcuserstate
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/app/.cxx/
+android/local.properties
+.env
+.env.*
